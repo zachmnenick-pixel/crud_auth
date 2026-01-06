@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>title</title>
+</head>
+<style>
+    .header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+</style>
+<body>
+<div class="header">
+            <a href="{% url 'post_list' %}">My app</a>
+    <header>
+        {% if user.is_authenticated %}
+        <p>hello {{ user }}</p>
+        <a href="{% url 'create_post_view' %}">Create post</a>
+        <a href="{% url 'logout_view' %}">Logout</a>
+        {% else %}
+        <a href="{% url 'register_view' %}">Sign up</a>
+        <a href="{% url 'login_view' %}">Login</a>
+        {% endif %}
+    </header>
+</div>
+
+    {% block content %}
+    {% endblock %}
+
+
+    <footer>
+        &copy;2026 my app
+    </footer>
+
+</body>
+</html>
